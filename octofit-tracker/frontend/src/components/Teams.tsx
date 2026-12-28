@@ -1,13 +1,16 @@
 import { CapabilityCard } from './CapabilityCard.js';
+import { getJson } from '../api/client.js';
 
 type Team = { name: string; mascot?: string; members?: string[] };
+
+const loadTeams = () => getJson<Record<string, Team[]>>('/api/teams');
 
 export default function Teams() {
   return (
     <CapabilityCard<Team>
       title="Teams"
       description="Manage teams and members."
-      endpoint="/api/teams"
+      loadData={loadTeams}
       dataKey="teams"
       emptyMessage="No teams yet."
       renderItem={(team, index) => (
