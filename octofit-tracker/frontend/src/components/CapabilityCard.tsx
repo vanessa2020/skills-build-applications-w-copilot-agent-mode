@@ -10,6 +10,7 @@ type Props<Item> = {
   renderItem: (item: Item, index: number) => ReactNode;
 };
 
+
 export function CapabilityCard<Item>({
   title,
   description,
